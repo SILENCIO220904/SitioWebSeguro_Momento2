@@ -1,0 +1,60 @@
+{% extends 'inventario/base.html' %}
+
+{% block title %}Lista de Productos{% endblock %}
+
+{% block content %}
+    <h1>Nuestros Productos</h1>
+    
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for producto in productos %}
+        <div class="col">
+            <!-- NOTA: Ya no envolvemos toda la tarjeta en un <a> -->
+            <div class="card h-100">
+                
+                <!-- Hacemos que la imagen sea un enlace al detalle -->
+                <a href="{% url 'detalle-producto' producto.pk %}">
+                    {% if producto.imagen %}
+                        <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" style="height: 250px; object-fit: cover;">
+                    {% else %}
+                        <img src="https://placehold.co/600x400/eeeeee/999999?text=Sin+Imagen" class="card-img-top" alt="Sin Imagen" style="height: 250px; object-fit: cover;">
+                    {% endif %}
+                </a>
+
+                <div class="card-body">
+                    <!-- Hacemos que el título sea un enlace al detalle -->
+                    <h5 class="card-title">
+                        <a href="{% url 'detalle-producto' producto.pk %}" class="text-decoration-none text-dark">
+                            {{ producto.nombre }}
+                        </a>
+                    </h5>
+                    <h6 class="card-subtitle mb-2 text-muted">${{ producto.precio }}</h6>
+                    <p class="card-text">{{ producto.descripcion|truncatewords:15 }}</p>
+                </div>
+
+                <!-- --- NUEVA SECCIÓN DE BOTONES --- -->
+                <div class="card-footer text-center">
+                    <small class="text-muted d-block mb-2">Proveedor: {{ producto.proveedor.nombre }}</small>
+                    
+                    <!-- Lógica para mostrar el botón de "Añadir al Carrito" -->
+                    {% if user.is_authenticated %}
+                        <!-- Este enlace apunta a nuestra nueva vista 'agregar-carrito' -->
+                        <a href="{% url 'agregar-carrito' producto.id %}" class="btn btn-primary w-100">
+                            Añadir al Carrito
+                        </a>
+                    {% else %}
+                        <!-- Si no está logueado, le pedimos que inicie sesión -->
+                        <a href="{% url 'login' %}" class="btn btn-outline-primary w-100">
+                            Iniciar sesión para comprar
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col">
+            <p>No hay productos disponibles en este momento.</p>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
+

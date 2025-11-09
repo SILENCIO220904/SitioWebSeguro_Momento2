@@ -1,0 +1,32 @@
+    {% extends 'inventario/base.html' %}
+
+    {% block title %}Lista de Proveedores{% endblock %}
+
+    {% block content %}
+        <h1>Nuestros Proveedores</h1>
+        <p class="lead">Estos son los socios que nos ayudan a ofrecerte los mejores productos.</p>
+        <div class="list-group">
+            {% for proveedor in proveedores %}
+                <!-- Por ahora no haremos que sean clicables, solo los listaremos -->
+                <div class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">{{ proveedor.nombre }}</h5>
+                    </div>
+                    <p class="mb-1">
+                        {% if proveedor.email %}
+                            Correo: {{ proveedor.email }}
+                        {% endif %}
+                    </p>
+                    <small class="text-muted">
+                        {% if proveedor.telefono %}
+                            Teléfono: {{ proveedor.telefono }}
+                        {% endif %}
+                    </small>
+                </div>
+            {% empty %}
+                <div class="list-group-item">
+                    <p class="mb-1">No hay proveedores registrados en este momento.</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endblock %}

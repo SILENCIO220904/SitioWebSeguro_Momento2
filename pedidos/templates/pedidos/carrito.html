@@ -1,0 +1,61 @@
+{% extends 'inventario/base.html' %}
+
+{% block title %}Mi Carrito de Compras{% endblock %}
+
+{% block content %}
+    <h1>Mi Carrito de Compras</h1>
+    <hr>
+    {% if items_carrito %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 15%;">Producto</th>
+                        <th scope="col"></th>
+                        <th scope="col">Precio</th>
+                        <th scope="col">Cantidad</th>
+                        <th scope="col">Subtotal</th>
+                        <th scope="col">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items_carrito %}
+                    {% if item.producto %}
+                    <tr>
+                        <td>
+                            {% if item.producto.imagen %}
+                                <img src="{{ item.producto.imagen.url }}" alt="{{ item.producto.nombre }}" class="img-fluid rounded" style="max-height: 75px; object-fit: cover;">
+                            {% else %}
+                                <img src="https://placehold.co/100x75/6c757d/white?text=Sin+Imagen" alt="Placeholder" class="img-fluid rounded" style="max-height: 75px; object-fit: cover;">
+                            {% endif %}
+                        </td>
+                        <td>{{ item.producto.nombre }}</td>
+                        <td>${{ item.precio_en_compra|floatformat:2 }}</td>
+                        <td>{{ item.cantidad }}</td>
+                        <td><strong>${{ item.total_item|floatformat:2 }}</strong></td>
+                        <td>
+                            <!-- ¡NUEVO BOTÓN! -->
+                            <a href="{% url 'eliminar-carrito' item.id %}" class="btn btn-outline-danger btn-sm">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="text-end">
+            <h3>Total: ${{ total_carrito|floatformat:2 }}</h3>
+            <a href="#" class="btn btn-primary mt-3">Proceder al Pago (Próximamente)</a>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center" role="alert">
+            Tu carrito está vacío.
+        </div>
+        <div class="text-center">
+            <a href="{% url 'lista-productos' %}" class="btn btn-primary">Volver a la tienda</a>
+        </div>
+    {% endif %}
+{% endblock %}
+

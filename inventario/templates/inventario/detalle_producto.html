@@ -1,0 +1,46 @@
+{% extends 'inventario/base.html' %}
+
+{% block title %}{{ producto.nombre }} - Detalle{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h1>{{ producto.nombre }}</h1>
+                </div>
+
+                <!-- --- INICIO DE LA LÓGICA DE IMAGEN --- -->
+                {% if producto.imagen %}
+                    <!-- Si el producto tiene una imagen, la mostramos -->
+                    <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" style="max-height: 400px; object-fit: cover;">
+                {% else %}
+                    <!-- Si no, mostramos un placeholder (ajustado para un detalle) -->
+                    <img src="https://placehold.co/800x400/eeeeee/999999?text=Sin+Imagen" class="card-img-top" alt="Sin Imagen" style="max-height: 400px; object-fit: cover;">
+                {% endif %}
+                <!-- --- FIN DE LA LÓGICA DE IMAGEN --- -->
+
+                <div class="card-body">
+                    <h5 class="card-title">Precio: ${{ producto.precio }}</h5>
+                    <p class="card-text"><strong>Descripción:</strong> {{ producto.descripcion }}</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Stock disponible:</strong> {{ producto.stock }} unidades</li>
+                        <li class="list-group-item"><strong>Proveedor:</strong> {{ producto.proveedor.nombre }}</li>
+                    </ul>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                    <a href="{% url 'lista-productos' %}" class="btn btn-primary">Volver a la lista</a>
+                    <div>
+                        {% if perms.inventario.change_producto %}
+                            <a href="{% url 'actualizar-producto' producto.pk %}" class="btn btn-outline-warning">Editar Producto</a>
+                        {% endif %}
+                        {% if perms.inventario.delete_producto %}
+                            <a href="{% url 'eliminar-producto' producto.pk %}" class="btn btn-outline-danger ms-2">Eliminar</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+

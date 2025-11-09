@@ -1,0 +1,40 @@
+{% extends 'inventario/base.html' %}
+
+{% block title %}Formulario de Producto{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <!-- Cambiamos el título para que sea dinámico -->
+                    {% if form.instance.pk %}
+                        <h2>Editar Producto</h2>
+                    {% else %}
+                        <h2>Añadir Nuevo Producto</h2>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <!-- ¡CAMBIO CRÍTICO! Añadimos enctype para subir archivos -->
+                    <form method="POST" enctype="multipart/form-data">
+                        <!-- Token de seguridad OBLIGATORIO de Django para formularios POST -->
+                        {% csrf_token %}
+                        
+                        <!-- 
+                          Esta línea mágica dibuja todos los campos del formulario 
+                          (nombre, descripción, precio, etc.) que definimos en forms.py.
+                          'as_p' los renderiza como párrafos.
+                        -->
+                        {{ form.as_p }}
+                        
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary">Guardar Producto</button>
+                            <a href="{% url 'lista-productos' %}" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
